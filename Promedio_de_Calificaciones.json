@@ -1,0 +1,194 @@
+{
+    "name": "Promedio de Calificaciones",
+    "type": "python",
+    "blocks": [
+        {
+            "type": "variables_set",
+            "fields": {
+                "VAR": "nota1"
+            },
+            "inputs": {
+                "VALUE": {
+                    "block": {
+                        "type": "text_prompt",
+                        "fields": {
+                            "TEXT": "Ingrese la primera nota: "
+                        },
+                        "extraState": {
+                            "promptType": "NUMBER"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "variables_set",
+            "fields": {
+                "VAR": "nota2"
+            },
+            "inputs": {
+                "VALUE": {
+                    "block": {
+                        "type": "text_prompt",
+                        "fields": {
+                            "TEXT": "Ingrese la segunda nota: "
+                        },
+                        "extraState": {
+                            "promptType": "NUMBER"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "variables_set",
+            "fields": {
+                "VAR": "nota3"
+            },
+            "inputs": {
+                "VALUE": {
+                    "block": {
+                        "type": "text_prompt",
+                        "fields": {
+                            "TEXT": "Ingrese la tercera nota: "
+                        },
+                        "extraState": {
+                            "promptType": "NUMBER"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "variables_set",
+            "fields": {
+                "VAR": "promedio"
+            },
+            "inputs": {
+                "VALUE": {
+                    "block": {
+                        "type": "math_arithmetic",
+                        "fields": {
+                            "OP": "DIVIDE"
+                        },
+                        "inputs": {
+                            "A": {
+                                "block": {
+                                    "type": "math_arithmetic",
+                                    "fields": {
+                                        "OP": "ADD"
+                                    },
+                                    "inputs": {
+                                        "A": {
+                                            "block": {
+                                                "type": "math_arithmetic",
+                                                "fields": {
+                                                    "OP": "ADD"
+                                                },
+                                                "inputs": {
+                                                    "A": {
+                                                        "block": {
+                                                            "type": "variables_get",
+                                                            "fields": {
+                                                                "VAR": "nota1"
+                                                            }
+                                                        }
+                                                    },
+                                                    "B": {
+                                                        "block": {
+                                                            "type": "variables_get",
+                                                            "fields": {
+                                                                "VAR": "nota2"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "B": {
+                                            "block": {
+                                                "type": "variables_get",
+                                                "fields": {
+                                                    "VAR": "nota3"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "B": {
+                                "block": {
+                                    "type": "math_number",
+                                    "fields": {
+                                        "NUM": 3
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "type": "controls_if",
+            "inputs": {
+                "IF0": {
+                    "block": {
+                        "type": "logic_compare",
+                        "fields": {
+                            "OP": "GTE"
+                        },
+                        "inputs": {
+                            "A": {
+                                "block": {
+                                    "type": "variables_get",
+                                    "fields": {
+                                        "VAR": "promedio"
+                                    }
+                                }
+                            },
+                            "B": {
+                                "block": {
+                                    "type": "math_number",
+                                    "fields": {
+                                        "NUM": 7
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "DO0": {
+                    "block": {
+                        "type": "text_print",
+                        "inputs": {
+                            "TEXT": {
+                                "block": {
+                                    "type": "text",
+                                    "fields": {
+                                        "TEXT": "Aprobado"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "ELSE": {
+                    "block": {
+                        "type": "text_print",
+                        "inputs": {
+                            "TEXT": {
+                                "block": {
+                                    "type": "text",
+                                    "fields": {
+                                        "TEXT": "Reprobado"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}
